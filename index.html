@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayed Muhammed N A | CTO & Digital Marketing Expert</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#050505',
+                        primary: '#3b82f6',
+                        secondary: '#8b5cf6',
+                        accent: '#06b6d4',
+                        pink: '#ec4899'
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+            border-radius: 4px;
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-nav {
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Text Gradients */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #3b82f6, #8b5cf6, #06b6d4);
+        }
+
+        /* Interactive Card Tilt */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+        }
+        
+        .tilt-content {
+            transform: translateZ(30px);
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glowing Blobs */
+        .glow-bg {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white">
+
+    <!-- Background Glows -->
+    <div class="glow-bg top-0 left-0 animate-blob"></div>
+    <div class="glow-bg bottom-0 right-0 animate-blob" style="animation-delay: 2s; background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, rgba(0,0,0,0) 70%);"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-heading font-bold text-2xl tracking-tighter">
+                SAYED<span class="text-primary">.</span>
+            </a>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-300">
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#expertise" class="hover:text-white transition-colors">Expertise</a>
+                <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            </div>
+            <a href="#contact" class="hidden md:inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 transition-all font-medium text-sm">
+                <span>Let's Talk</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-gray-300 text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-panel text-xs font-semibold text-primary mb-6">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                    </span>
+                    AVAILABLE FOR NEW PROJECTS
+                </div>
+                <h1 class="font-heading font-black text-5xl md:text-7xl leading-tight mb-6">
+                    Driving Growth Through <br/>
+                    <span class="text-gradient">Digital Excellence.</span>
+                </h1>
+                <p class="text-gray-400 text-lg md:text-xl mb-8 max-w-lg leading-relaxed">
+                    I'm Sayed Muhammed N A. A CTO & Digital Marketing Strategist specializing in scaling brands, generating high-quality leads, and crafting immersive web experiences.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#portfolio" class="px-8 py-4 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-bold hover:shadow-lg hover:shadow-primary/30 transition-all hover:-translate-y-1">
+                        View My Work
+                    </a>
+                    <a href="https://wa.me/917012927973" target="_blank" class="px-8 py-4 rounded-full glass-panel font-bold hover:bg-white/10 transition-all hover:-translate-y-1 flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-green-400 text-xl"></i> Connect Instantly
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Hero Visual (Interactive Stats/Cards) -->
+            <div class="relative hidden md:block reveal" style="transition-delay: 0.2s;">
+                <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-secondary/20 rounded-full blur-3xl"></div>
+                <div class="relative z-10 grid gap-4 grid-cols-2 animate-float">
+                    
+                    <div class="glass-panel p-6 rounded-2xl tilt-card col-span-2">
+                        <div class="tilt-content">
+                            <h3 class="text-gray-400 text-sm font-medium mb-1">Current Role</h3>
+                            <p class="font-heading font-bold text-xl">CTO & Digital Marketing Ops</p>
+                            <p class="text-primary text-sm mt-1">@ Dream Treasure LLP (2021 - Present)</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl tilt-card">
+                        <div class="tilt-content">
+                            <i class="fa-solid fa-chart-line text-3xl text-accent mb-4"></i>
+                            <h3 class="font-bold text-lg">Lead Gen</h3>
+                            <p class="text-gray-400 text-xs mt-2">Data-driven strategies for conversion.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl tilt-card">
+                        <div class="tilt-content">
+                            <i class="fa-solid fa-code text-3xl text-secondary mb-4"></i>
+                            <h3 class="font-bold text-lg">Web Design</h3>
+                            <p class="text-gray-400 text-xs mt-2">Freelance Expert since 2018.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Timeline Section -->
+    <section id="about" class="py-24 relative bg-dark/50 border-y border-white/5">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading font-bold text-4xl mb-4">The Journey So Far</h2>
+                <p class="text-gray-400">A blend of technical architecture and marketing psychology.</p>
+            </div>
+
+            <div class="relative border-l border-white/10 ml-4 md:ml-0 space-y-12 reveal">
+                <!-- Timeline Item 1 -->
+                <div class="relative pl-8 md:pl-0">
+                    <div class="md:grid md:grid-cols-5 items-center gap-8">
+                        <div class="md:col-span-2 md:text-right mb-4 md:mb-0">
+                            <h3 class="font-bold text-xl text-white">Dream Treasure LLP</h3>
+                            <p class="text-primary font-medium">2021 - Present</p>
+                        </div>
+                        <div class="absolute left-[-5px] md:left-auto md:right-[-5px] md:col-start-3 top-1 w-3 h-3 bg-primary rounded-full ring-4 ring-dark md:mx-auto md:relative md:top-auto"></div>
+                        <div class="md:col-span-2 glass-panel p-6 rounded-2xl relative">
+                            <h4 class="font-bold text-lg mb-2">CTO & Digital Marketing Operations</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">Spearheading technological infrastructure, app control, and overarching digital marketing strategies. Overseeing lead generation pipelines and ensuring maximum ROI for real estate initiatives.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative pl-8 md:pl-0">
+                    <div class="md:grid md:grid-cols-5 items-center gap-8">
+                        <div class="md:col-span-2 md:text-right mb-4 md:mb-0 md:order-last">
+                            <h3 class="font-bold text-xl text-white">Freelance Consultant</h3>
+                            <p class="text-secondary font-medium">2018 - 2019 / Ongoing</p>
+                        </div>
+                        <div class="absolute left-[-5px] md:left-auto md:right-[-5px] md:col-start-3 top-1 w-3 h-3 bg-secondary rounded-full ring-4 ring-dark md:mx-auto md:relative md:top-auto"></div>
+                        <div class="md:col-span-2 md:text-right glass-panel p-6 rounded-2xl relative md:order-first">
+                            <h4 class="font-bold text-lg mb-2">Web Designer & Strategy Consultant</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">Designing modern websites, crafting logos, and formulating robust business strategies for external corporate clients as premium side projects.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Expertise -->
+    <section id="expertise" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div class="max-w-xl">
+                    <h2 class="font-heading font-bold text-4xl mb-4">My Arsenal of <span class="text-gradient">Services</span></h2>
+                    <p class="text-gray-400">I don't just build things; I build things that convert. Here is what I bring to the table to elevate your business.</p>
+                </div>
+            </div>
+
+            <!-- Changed to a 4 column grid on large screens, 2 on medium -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+                <!-- Service 1 -->
+                <div class="glass-panel p-8 rounded-3xl hover:bg-white/5 transition-all group border-t border-t-primary/30">
+                    <div class="w-14 h-14 rounded-2xl bg-primary/20 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bullhorn text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">Digital Marketing</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">End-to-end execution including SEO, Ads, and high-conversion Lead Gen funnels.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li><i class="fa-solid fa-check text-primary mr-2"></i> Lead Gen Campaigns</li>
+                        <li><i class="fa-solid fa-check text-primary mr-2"></i> SEO & SEM</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-panel p-8 rounded-3xl hover:bg-white/5 transition-all group border-t border-t-secondary/30">
+                    <div class="w-14 h-14 rounded-2xl bg-secondary/20 flex items-center justify-center mb-6 text-secondary group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-laptop-code text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">Web Design</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Creating highly visual, interactive, and responsive websites that sell 24/7.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li><i class="fa-solid fa-check text-secondary mr-2"></i> Custom UI/UX</li>
+                        <li><i class="fa-solid fa-check text-secondary mr-2"></i> App Control</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-panel p-8 rounded-3xl hover:bg-white/5 transition-all group border-t border-t-accent/30">
+                    <div class="w-14 h-14 rounded-2xl bg-accent/20 flex items-center justify-center mb-6 text-accent group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-lightbulb text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">Business Strategy</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Formulating data-backed strategies, logos, and establishing strong brand identities.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li><i class="fa-solid fa-check text-accent mr-2"></i> Logo & Identity</li>
+                        <li><i class="fa-solid fa-check text-accent mr-2"></i> Market Positioning</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 (New) -->
+                <div class="glass-panel p-8 rounded-3xl hover:bg-white/5 transition-all group border-t border-t-pink-500/30">
+                    <div class="w-14 h-14 rounded-2xl bg-pink-500/20 flex items-center justify-center mb-6 text-pink-500 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wand-magic-sparkles text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">AI Content Creation</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Leveraging cutting-edge AI tools to generate engaging, high-converting copy and visuals.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li><i class="fa-solid fa-check text-pink-500 mr-2"></i> AI Copywriting</li>
+                        <li><i class="fa-solid fa-check text-pink-500 mr-2"></i> Content Scaling</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio / Works -->
+    <section id="portfolio" class="py-24 relative bg-dark/50 border-y border-white/5 overflow-hidden">
+        <!-- Decorative bg -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading font-bold text-4xl mb-4">Featured <span class="text-gradient">Projects</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">A showcase of digital platforms, apps, and ecosystems I've designed, developed, and currently manage.</p>
+            </div>
+
+            <!-- App Showcase -->
+            <div class="glass-panel rounded-3xl p-8 md:p-12 mb-12 reveal tilt-card group cursor-pointer border border-primary/20">
+                <div class="tilt-content grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold mb-4 border border-primary/20">FLAGSHIP APP</div>
+                        <h3 class="font-heading font-bold text-3xl mb-4 text-white">Dream Treasure Real Estate App</h3>
+                        <p class="text-gray-400 mb-6 leading-relaxed">
+                            Complete design architecture and operational control of the flagship real estate application. Engineered for seamless property discovery, client interaction, and lead capturing.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="https://apps.apple.com/in/app/dream-treasure/id6746044657" target="_blank" class="flex items-center gap-3 px-5 py-3 bg-white text-dark rounded-xl font-bold hover:bg-gray-200 transition-colors">
+                                <i class="fa-brands fa-apple text-xl"></i> iOS App
+                            </a>
+                            <a href="https://play.google.com/store/apps/details?id=com.dreamtreasure.app&hl=en" target="_blank" class="flex items-center gap-3 px-5 py-3 glass-panel rounded-xl font-bold hover:bg-white/10 transition-colors">
+                                <i class="fa-brands fa-google-play text-xl text-green-400"></i> Android
+                            </a>
+                        </div>
+                    </div>
+                    <div class="relative h-64 md:h-80 rounded-2xl overflow-hidden bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center border border-white/10 group-hover:border-primary/50 transition-colors">
+                        <!-- Mockup Placeholder -->
+                        <div class="w-32 h-64 bg-dark rounded-[2rem] border-4 border-gray-700 relative shadow-2xl flex items-center justify-center overflow-hidden">
+                            <div class="absolute top-0 w-16 h-4 bg-gray-700 rounded-b-xl"></div>
+                            <i class="fa-solid fa-building text-4xl text-primary/50"></i>
+                            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-primary/20"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Websites Grid -->
+            <div class="grid md:grid-cols-3 gap-6 mb-16 reveal">
+                <!-- Web 1 -->
+                <a href="https://dreamtreasure.in" target="_blank" class="block glass-panel rounded-2xl p-6 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(59,130,246,0.15)] transition-all group">
+                    <div class="h-40 rounded-xl bg-gray-800 mb-6 relative overflow-hidden border border-white/5">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')] bg-cover bg-center opacity-40 group-hover:scale-110 group-hover:opacity-60 transition-all duration-700"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-2xl text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+                    <h4 class="font-bold text-lg mb-1">dreamtreasure.in</h4>
+                    <p class="text-sm text-gray-500">Corporate Real Estate Portal</p>
+                </a>
+
+                <!-- Web 2 -->
+                <a href="https://dreamtreasurerealty.com" target="_blank" class="block glass-panel rounded-2xl p-6 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(139,92,246,0.15)] transition-all group">
+                    <div class="h-40 rounded-xl bg-gray-800 mb-6 relative overflow-hidden border border-white/5">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')] bg-cover bg-center opacity-40 group-hover:scale-110 group-hover:opacity-60 transition-all duration-700"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-2xl text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+                    <h4 class="font-bold text-lg mb-1">dreamtreasurerealty.com</h4>
+                    <p class="text-sm text-gray-500">Global Realty Listings</p>
+                </a>
+
+                <!-- Web 3 -->
+                <a href="https://njfurhyra.com" target="_blank" class="block glass-panel rounded-2xl p-6 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(6,182,212,0.15)] transition-all group">
+                    <div class="h-40 rounded-xl bg-gray-800 mb-6 relative overflow-hidden border border-white/5">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')] bg-cover bg-center opacity-40 group-hover:scale-110 group-hover:opacity-60 transition-all duration-700"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-2xl text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+                    <h4 class="font-bold text-lg mb-1">njfurhyra.com</h4>
+                    <p class="text-sm text-gray-500">Business Strategy & Web Build</p>
+                </a>
+            </div>
+
+            <!-- Ongoing Projects Section -->
+            <div class="reveal mb-16">
+                <div class="text-center mb-8">
+                    <h3 class="font-heading font-bold text-3xl mb-2 flex items-center justify-center gap-3">
+                        <span class="relative flex h-3 w-3">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-3 w-3 bg-yellow-500"></span>
+                        </span>
+                        Currently Brewing
+                    </h3>
+                    <p class="text-gray-400">Exciting new web platforms currently in the development pipeline.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Ongoing 1 -->
+                    <div class="glass-panel p-6 rounded-2xl border border-white/5 border-l-4 border-l-primary relative overflow-hidden group hover:bg-white/5 transition-all">
+                        <div class="absolute -right-4 -bottom-4 p-4 opacity-5 group-hover:opacity-10 transition-opacity group-hover:scale-110 duration-500">
+                            <i class="fa-solid fa-graduation-cap text-8xl text-primary"></i>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs font-bold text-primary mb-3 uppercase tracking-wider">
+                            <i class="fa-solid fa-gear animate-spin-slow" style="animation-duration: 3s;"></i> In Development
+                        </div>
+                        <h4 class="font-bold text-xl mb-1 text-white">DT Global</h4>
+                        <p class="text-sm text-gray-400 relative z-10">Education Consultancy Platform</p>
+                    </div>
+
+                    <!-- Ongoing 2 -->
+                    <div class="glass-panel p-6 rounded-2xl border border-white/5 border-l-4 border-l-secondary relative overflow-hidden group hover:bg-white/5 transition-all">
+                         <div class="absolute -right-4 -bottom-4 p-4 opacity-5 group-hover:opacity-10 transition-opacity group-hover:scale-110 duration-500">
+                            <i class="fa-solid fa-city text-8xl text-secondary"></i>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs font-bold text-secondary mb-3 uppercase tracking-wider">
+                            <i class="fa-solid fa-gear animate-spin-slow" style="animation-duration: 3s;"></i> In Development
+                        </div>
+                        <h4 class="font-bold text-xl mb-1 text-white">DTUAE</h4>
+                        <p class="text-sm text-gray-400 relative z-10">UAE Real Estate Portal</p>
+                    </div>
+
+                    <!-- Ongoing 3 -->
+                    <div class="glass-panel p-6 rounded-2xl border border-white/5 border-l-4 border-l-accent relative overflow-hidden group hover:bg-white/5 transition-all">
+                         <div class="absolute -right-4 -bottom-4 p-4 opacity-5 group-hover:opacity-10 transition-opacity group-hover:scale-110 duration-500">
+                            <i class="fa-solid fa-bed text-8xl text-accent"></i>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs font-bold text-accent mb-3 uppercase tracking-wider">
+                            <i class="fa-solid fa-gear animate-spin-slow" style="animation-duration: 3s;"></i> In Development
+                        </div>
+                        <h4 class="font-bold text-xl mb-1 text-white">DTHomes</h4>
+                        <p class="text-sm text-gray-400 relative z-10">Hospitality & Bookings</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media Management Section -->
+            <div class="reveal">
+                <div class="text-center mb-8">
+                    <h3 class="font-heading font-bold text-3xl mb-2">Social Media & Brand Growth</h3>
+                    <p class="text-gray-400">Managing vibrant communities and driving organic growth for leading brands.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- SMM Client 1 -->
+                    <div class="glass-panel p-8 rounded-3xl border border-white/5 hover:border-primary/30 transition-all group">
+                        <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <h4 class="font-bold text-xl mb-2">Dream Treasure Realty</h4>
+                        <p class="text-sm text-gray-400 mb-6">Full Stack SMM, Content Strategy & Community Management.</p>
+                        <div class="flex gap-4">
+                            <a href="https://instagram.com/dream_treasure_realty" target="_blank" class="text-white hover:text-pink-500 transition-colors flex items-center gap-2 text-sm font-medium bg-white/5 px-4 py-2 rounded-lg">
+                                <i class="fa-brands fa-instagram text-lg"></i> IG
+                            </a>
+                            <a href="https://youtube.com/@dream_treasure_realty" target="_blank" class="text-white hover:text-red-500 transition-colors flex items-center gap-2 text-sm font-medium bg-white/5 px-4 py-2 rounded-lg">
+                                <i class="fa-brands fa-youtube text-lg"></i> YT
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- SMM Client 2 -->
+                    <div class="glass-panel p-8 rounded-3xl border border-white/5 hover:border-secondary/30 transition-all group">
+                        <div class="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center mb-6 text-secondary group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-city"></i>
+                        </div>
+                        <h4 class="font-bold text-xl mb-2">AL ARAB REAL ESTATE</h4>
+                        <p class="text-sm text-gray-400 mb-6">Ras Al Khaimah based. Spearheading SMM Management, Lead Gen & Engagement.</p>
+                        <div class="flex items-center gap-2 text-secondary text-sm font-medium">
+                            <i class="fa-solid fa-chart-line"></i> Active Management
+                        </div>
+                    </div>
+
+                    <!-- SMM Client 3 -->
+                    <div class="glass-panel p-8 rounded-3xl border border-white/5 hover:border-accent/30 transition-all group">
+                        <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mb-6 text-accent group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-couch"></i>
+                        </div>
+                        <h4 class="font-bold text-xl mb-2">NJFurhyra</h4>
+                        <p class="text-sm text-gray-400 mb-6">Social Media Management, Brand Positioning & Digital Footprint expansion.</p>
+                        <div class="flex items-center gap-2 text-accent text-sm font-medium">
+                            <i class="fa-solid fa-bullseye"></i> Strategy & Growth
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / CTA Section -->
+    <section id="contact" class="py-32 relative">
+        <div class="max-w-4xl mx-auto px-6 text-center reveal relative z-10">
+            <h2 class="font-heading font-black text-5xl md:text-6xl mb-6">Ready to Scale Your <br/><span class="text-gradient">Digital Presence?</span></h2>
+            <p class="text-xl text-gray-400 mb-12">Whether you need a full digital transformation, AI content scaling, an eye-catching website, or a lead-gen machine, let's discuss your next big strategy.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <!-- WhatsApp Primary Action -->
+                <a href="https://wa.me/917012927973" target="_blank" class="group relative px-8 py-5 rounded-2xl bg-[#25D366] text-white font-bold text-lg overflow-hidden flex items-center justify-center gap-3 hover:shadow-[0_0_30px_rgba(37,211,102,0.4)] transition-all">
+                    <div class="absolute inset-0 w-full h-full bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-500 ease-out"></div>
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    Chat on WhatsApp
+                </a>
+                
+                <!-- Email Action -->
+                <a href="mailto:thenameissayed@gmail.com" class="group px-8 py-5 rounded-2xl glass-panel text-white font-bold text-lg border border-white/20 hover:bg-white/10 transition-all flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-envelope text-primary"></i>
+                    thenameissayed@gmail.com
+                </a>
+            </div>
+            
+            <p class="mt-8 text-sm text-gray-500"><i class="fa-solid fa-phone text-xs mr-2"></i> Direct Line: +91 70129 27973</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center border-t border-white/10 text-gray-500 text-sm">
+        <p>&copy; 2026 Sayed Muhammed N A. Digital Marketing & CTO. All rights reserved.</p>
+    </footer>
+
+    <!-- Floating WhatsApp Button for high-conversion -->
+    <a href="https://wa.me/917012927973" target="_blank" class="fixed bottom-6 right-6 w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transition-transform z-50 animate-bounce" style="animation-duration: 2s;">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Intersection Observer for scroll animations
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // 3D Tilt Effect for Project Cards
+        const tiltCards = document.querySelectorAll('.tilt-card');
+        
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -10; // Max rotation 10deg
+                const rotateY = ((x - centerX) / centerX) * 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                card.style.transition = 'none';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`;
+                card.style.transition = 'transform 0.5s ease';
+            });
+        });
+
+        // Sticky Nav styling on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg', 'shadow-primary/5');
+            } else {
+                nav.classList.remove('shadow-lg', 'shadow-primary/5');
+            }
+        });
+    </script>
+</body>
+</html>
